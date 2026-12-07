@@ -11,3 +11,4 @@ Catálogo de artesanías del Austro ecuatoriano, hecho con Astro.
 
 ## Sitio publicado
 
+https://astro-sem8.vercel.app
