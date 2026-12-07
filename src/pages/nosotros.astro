@@ -1,0 +1,74 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout
+  titulo="Nosotros | Tienda Austro"
+  descripcion="Conoce la historia de Tienda Austro y a los artesanos que están detrás de cada pieza."
+>
+  <h1>Nosotros</h1>
+
+  <section class="historia">
+    <p>
+      Tienda Austro nació en Cuenca con una idea sencilla: que las artesanías
+      del Azuay y Cañar lleguen a más hogares sin perder el valor del trabajo
+      que hay detrás de ellas.
+    </p>
+    <p>
+      Trabajamos con talleres de Sígsig, Chordeleg, Gualaceo y Cuenca. Desde
+      el sombrero de paja toquilla hasta la filigrana de plata, cada producto
+      conserva una tradición que pasa de generación en generación.
+    </p>
+  </section>
+
+  <h2 class="subtitulo">Lo que nos define</h2>
+
+  <section class="valores">
+    <Beneficio
+      icono="corazon"
+      titulo="Artesanos locales"
+      texto="Pagamos precios justos y mantenemos una relación directa con cada taller."
+    />
+    <Beneficio
+      icono="escudo"
+      titulo="Calidad garantizada"
+      texto="Revisamos cada pieza antes de enviarla para que llegue en perfecto estado."
+    />
+    <Beneficio
+      icono="estrella"
+      titulo="Tradición viva"
+      texto="Apostamos por técnicas ancestrales como el ikat, la filigrana y el tejido de toquilla."
+    />
+  </section>
+</Layout>
+
+<style>
+  .historia {
+    max-width: 62ch;
+    margin: 0.8rem 0 2.2rem;
+    color: var(--color-texto-suave);
+    line-height: 1.7;
+  }
+
+  .historia p {
+    margin: 0 0 1rem;
+  }
+
+  .subtitulo {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+  }
+
+  .valores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+
+  @media (max-width: 760px) {
+    .valores {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

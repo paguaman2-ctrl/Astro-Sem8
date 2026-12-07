@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos";
+---
+
+<Layout titulo="Catálogo | Tienda Austro">
+  <h1>Catálogo</h1>
+  <p class="resumen">Mostrando {productos.length} productos</p>
+
+  <section class="rejilla" aria-label="Lista de productos">
+    {productos.map((producto) => <ProductCard producto={producto} />)}
+  </section>
+</Layout>
+
+<style>
+  .resumen {
+    margin: 0 0 1.4rem;
+    font-size: 0.75rem;
+    color: var(--color-texto-suave);
+  }
+
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+
+  @media (max-width: 900px) {
+    .rejilla {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

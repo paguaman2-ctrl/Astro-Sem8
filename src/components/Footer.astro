@@ -1,0 +1,32 @@
+---
+// Footer.astro
+const anio = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer__contenido">
+    <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
+    <p>© {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-oscuro);
+    color: var(--color-crema);
+    margin-top: auto; /* mantiene el footer abajo si hay poco contenido */
+  }
+
+  .footer__contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.1rem 1.5rem;
+    text-align: center;
+  }
+
+  .footer p {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.9;
+  }
+</style>

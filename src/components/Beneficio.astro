@@ -1,0 +1,58 @@
+---
+const iconos = {
+  corazon: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z",
+  camion: "M3 7h11v9H3zM14 10h4l3 3v3h-7M6.5 16v.01M17.5 16v.01",
+  etiqueta: "M3 12V4h8l10 10-8 8zM7.5 8v.01",
+  escudo: "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z",
+  estrella: "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
+};
+
+interface Props {
+  icono: keyof typeof iconos;
+  titulo: string;
+  texto: string;
+}
+
+const { icono, titulo, texto } = Astro.props;
+---
+
+<article class="beneficio">
+  <span class="beneficio__icono" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d={iconos[icono]} />
+    </svg>
+  </span>
+  <h3 class="beneficio__titulo">{titulo}</h3>
+  <p class="beneficio__texto">{texto}</p>
+</article>
+
+<style>
+  .beneficio {
+    background: #fff;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 1.2rem 1.1rem;
+  }
+
+  .beneficio__icono {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 0.7rem;
+    background: #f6e6c4;
+    color: var(--color-acento-oscuro);
+    display: grid;
+    place-items: center;
+  }
+
+  .beneficio__titulo {
+    margin: 0.8rem 0 0.25rem;
+    font-size: 0.95rem;
+  }
+
+  .beneficio__texto {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--color-texto-suave);
+  }
+</style>
