@@ -7,68 +7,92 @@ import Beneficio from "../components/Beneficio.astro";
   titulo="Nosotros | Tienda Austro"
   descripcion="Conoce la historia de Tienda Austro y a los artesanos que están detrás de cada pieza."
 >
-  <h1>Nosotros</h1>
+  <div class="contenedor">
+    <div class="pagina">
+      <header class="intro">
+        <h1>Nosotros</h1>
+      </header>
 
-  <section class="historia">
-    <p>
-      Tienda Austro nació en Cuenca con una idea sencilla: que las artesanías
-      del Azuay y Cañar lleguen a más hogares sin perder el valor del trabajo
-      que hay detrás de ellas.
-    </p>
-    <p>
-      Trabajamos con talleres de Sígsig, Chordeleg, Gualaceo y Cuenca. Desde
-      el sombrero de paja toquilla hasta la filigrana de plata, cada producto
-      conserva una tradición que pasa de generación en generación.
-    </p>
-  </section>
+      <main class="principal">
+        <section class="panel" aria-labelledby="titulo-historia">
+          <h2 id="titulo-historia">Nuestra historia</h2>
+          <p>
+            Tienda Austro nació en Cuenca con una idea sencilla: que las
+            artesanías del Azuay y Cañar lleguen a más hogares sin perder el
+            valor del trabajo que hay detrás de ellas.
+          </p>
+          <p>
+            Trabajamos con talleres de Sígsig, Chordeleg, Gualaceo y Cuenca.
+            Cada producto conserva una tradición que pasa de generación en
+            generación.
+          </p>
+        </section>
 
-  <h2 class="subtitulo">Lo que nos define</h2>
+        <section class="panel" aria-labelledby="titulo-valores">
+          <h2 id="titulo-valores">Lo que nos define</h2>
+          <div class="trio">
+            <Beneficio icono="corazon" titulo="Artesanos locales" texto="Pagamos precios justos y tratamos directo con cada taller." />
+            <Beneficio icono="escudo" titulo="Calidad garantizada" texto="Revisamos cada pieza antes de enviarla." />
+            <Beneficio icono="estrella" titulo="Tradición viva" texto="Ikat, filigrana y tejido de toquilla, hechos como siempre." />
+          </div>
+        </section>
+      </main>
 
-  <section class="valores">
-    <Beneficio
-      icono="corazon"
-      titulo="Artesanos locales"
-      texto="Pagamos precios justos y mantenemos una relación directa con cada taller."
-    />
-    <Beneficio
-      icono="escudo"
-      titulo="Calidad garantizada"
-      texto="Revisamos cada pieza antes de enviarla para que llegue en perfecto estado."
-    />
-    <Beneficio
-      icono="estrella"
-      titulo="Tradición viva"
-      texto="Apostamos por técnicas ancestrales como el ikat, la filigrana y el tejido de toquilla."
-    />
-  </section>
+      <aside class="lateral" aria-label="Visítanos">
+        <section class="panel">
+          <h2>Visítanos</h2>
+          <p>Lunes a viernes, 9:00 a 18:00. Centro Histórico de Cuenca.</p>
+          <a class="enlace" href="/contacto">Ir a Contacto</a>
+        </section>
+      </aside>
+    </div>
+  </div>
 </Layout>
 
 <style>
-  .historia {
-    max-width: 62ch;
-    margin: 0.8rem 0 2.2rem;
-    color: var(--color-texto-suave);
-    line-height: 1.7;
-  }
-
-  .historia p {
-    margin: 0 0 1rem;
-  }
-
-  .subtitulo {
-    margin: 0 0 1rem;
-    font-size: 1.15rem;
-  }
-
-  .valores {
+  .pagina {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.1rem;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas:
+      "intro intro"
+      "principal lateral";
+    gap: 1.5rem;
+    align-items: start;
   }
 
-  @media (max-width: 760px) {
-    .valores {
-      grid-template-columns: 1fr;
+  .intro { grid-area: intro; }
+
+  .principal {
+    grid-area: principal;
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .lateral {
+    grid-area: lateral;
+    min-width: 0;
+  }
+
+  .trio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .enlace {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-acento-oscuro);
+  }
+
+  @media (max-width: 820px) {
+    .pagina {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "intro"
+        "principal"
+        "lateral";
     }
   }
 </style>

@@ -1,0 +1,70 @@
+---
+// Artesanos.astro · sección "Nuestros artesanos"
+// Los talleres salen de un arreglo: para agregar uno, añade un objeto.
+const talleres = [
+  {
+    nombre: "Taller Hilo de Plata",
+    ciudad: "Chordeleg",
+    especialidad: "Joyería en filigrana de plata 950",
+  },
+  {
+    nombre: "Sombreros Toquilla Andina",
+    ciudad: "Sígsig",
+    especialidad: "Sombreros de paja toquilla tejidos a mano",
+  },
+  {
+    nombre: "Telar Gualaceo",
+    ciudad: "Gualaceo",
+    especialidad: "Macanas y textiles con técnica ikat",
+  },
+];
+---
+
+<section class="panel" aria-labelledby="titulo-artesanos">
+  <h2 id="titulo-artesanos">Nuestros artesanos</h2>
+
+  <div class="talleres">
+    {
+      talleres.map((taller) => (
+        <article class="taller">
+          <h3 class="taller__nombre">{taller.nombre}</h3>
+          <p class="taller__ciudad">{taller.ciudad}</p>
+          <p class="taller__especialidad">{taller.especialidad}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .talleres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .taller {
+    padding: 0.9rem 1rem;
+    border-left: 4px solid var(--color-acento);
+    border-radius: 0.5rem;
+    background: var(--color-fondo);
+  }
+
+  .taller__nombre {
+    margin: 0 0 0.2rem;
+    font-size: 0.95rem;
+  }
+
+  .panel .taller__ciudad {
+    margin: 0 0 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-acento-oscuro);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .panel .taller__especialidad {
+    margin: 0;
+  }
+</style>

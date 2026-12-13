@@ -2,39 +2,124 @@
 import Layout from "../layouts/Layout.astro";
 import ProductCard from "../components/ProductCard.astro";
 import { productos } from "../data/productos";
+
+// Cuenta cuántos productos hay en cada categoría
+const conteo = new Map<string, number>();
+for (const p of productos) {
+  conteo.set(p.categoria, (conteo.get(p.categoria) ?? 0) + 1);
+}
+const categorias = [...conteo.entries()];
 ---
 
-<Layout titulo="Catálogo | Tienda Austro">
-  <h1>Catálogo</h1>
-  <p class="resumen">Mostrando {productos.length} productos</p>
+<Layout titulo="Productos | Tienda Austro">
+  <div class="contenedor">
+    <div class="pagina">
+      <header class="intro">
+        <h1>Catálogo</h1>
+        <p class="resumen">Mostrando {productos.length} productos</p>
+      </header>
 
-  <section class="rejilla" aria-label="Lista de productos">
-    {productos.map((producto) => <ProductCard producto={producto} />)}
-  </section>
+      <main class="principal">
+        <section class="panel" aria-labelledby="titulo-lista">
+          <h2 id="titulo-lista">Lista de productos</h2>
+          <div class="rejilla">
+            {productos.map((producto) => <ProductCard producto={producto} />)}
+          </div>
+        </section>
+      </main>
+
+      <aside class="lateral" aria-label="Categorías y envíos">
+        <section class="panel">
+          <h2>Categorías</h2>
+          <ul class="categorias">
+            {
+              categorias.map(([nombre, cantidad]) => (
+                <li>
+                  <span>{nombre}</span>
+                  <span class="categorias__cantidad">{cantidad}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section class="panel">
+          <h2>Envíos</h2>
+          <p>Entregamos dentro de Cuenca. Precios en dólares con IVA incluido.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
 </Layout>
 
 <style>
+  .pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas:
+      "intro intro"
+      "principal lateral";
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .intro {
+    grid-area: intro;
+  }
+
   .resumen {
-    margin: 0 0 1.4rem;
-    font-size: 0.75rem;
+    margin: 0;
+    font-size: 0.8rem;
     color: var(--color-texto-suave);
+  }
+
+  .principal {
+    grid-area: principal;
+    min-width: 0;
+  }
+
+  .lateral {
+    grid-area: lateral;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
   }
 
   .rejilla {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
   }
 
-  @media (max-width: 900px) {
-    .rejilla {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .categorias {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  @media (max-width: 560px) {
-    .rejilla {
-      grid-template-columns: 1fr;
+  .categorias li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #f0e7da;
+    font-size: 0.85rem;
+  }
+
+  .categorias li:last-child {
+    border-bottom: 0;
+  }
+
+  .categorias__cantidad {
+    font-weight: 700;
+    color: var(--color-acento-oscuro);
+  }
+
+  @media (max-width: 820px) {
+    .pagina {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "intro"
+        "principal"
+        "lateral";
     }
   }
 </style>

@@ -1,56 +1,103 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Beneficio from "../components/Beneficio.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Artesanos from "../components/secciones/Artesanos.astro";
+import { productos } from "../data/productos";
+
+const destacados = productos.slice(0, 3);
 ---
 
 <Layout titulo="Inicio | Tienda Austro">
-  <section class="hero">
-    <h1>Artesanías del Austro</h1>
-    <p class="intro">
-      Sombreros de paja toquilla, cerámica, joyería de filigrana y textiles
-      hechos a mano en Cuenca y sus alrededores.
-    </p>
-    <a class="boton" href="/productos">Ver catálogo</a>
-  </section>
+  <div class="contenedor">
+    <div class="pagina">
+      <main class="principal">
+        <section class="panel hero" aria-labelledby="titulo-hero">
+          <h1 id="titulo-hero">Bienvenido a Tienda Austro</h1>
+          <p>
+            Sombreros de paja toquilla, cerámica, joyería de filigrana y
+            textiles hechos a mano en Cuenca y sus alrededores.
+          </p>
+          <a class="boton" href="/productos">Ver productos</a>
+        </section>
 
-  <section class="beneficios" aria-label="Por qué comprar con nosotros">
-    <Beneficio
-      icono="corazon"
-      titulo="Hecho a mano"
-      texto="Cada pieza es elaborada por artesanos del Azuay con técnicas tradicionales."
-    />
-    <Beneficio
-      icono="camion"
-      titulo="Envíos en Cuenca"
-      texto="Recibe tu pedido en la puerta de tu casa, rápido y bien empacado."
-    />
-    <Beneficio
-      icono="etiqueta"
-      titulo="Precios justos"
-      texto="Compras directo al taller, sin intermediarios. IVA incluido."
-    />
-  </section>
+        <section class="panel" aria-labelledby="titulo-beneficios">
+          <h2 id="titulo-beneficios">Por qué comprar aquí</h2>
+          <div class="trio">
+            <Beneficio icono="corazon" titulo="Hecho a mano" texto="Cada pieza la elabora un artesano del Azuay." />
+            <Beneficio icono="camion" titulo="Envíos en Cuenca" texto="Recibe tu pedido en la puerta de tu casa." />
+            <Beneficio icono="etiqueta" titulo="Precios justos" texto="Compras directo al taller, IVA incluido." />
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-destacados">
+          <h2 id="titulo-destacados">Productos destacados</h2>
+          <div class="rejilla">
+            {destacados.map((producto) => <ProductCard producto={producto} />)}
+          </div>
+        </section>
+
+        <Artesanos />
+      </main>
+
+      <aside class="lateral" aria-label="Información de la tienda">
+        <section class="panel">
+          <h2>Datos de la tienda</h2>
+          <p><strong>Horario:</strong> lunes a viernes, 9:00 a 18:00</p>
+          <p><strong>Ubicación:</strong> Cuenca, Azuay</p>
+          <p><strong>Envíos:</strong> solo dentro de Cuenca</p>
+        </section>
+        <section class="panel">
+          <h2>Pagos</h2>
+          <p>Precios en dólares con IVA del 15 % incluido.</p>
+        </section>
+        <section class="panel">
+          <h2>¿Hablamos?</h2>
+          <p>Resolvemos tus dudas sobre pedidos y envíos.</p>
+          <a class="boton" href="/contacto">Contacto</a>
+        </section>
+      </aside>
+    </div>
+  </div>
 </Layout>
 
 <style>
-  .hero {
-    margin-bottom: 2.5rem;
+  .pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas: "principal lateral";
+    gap: 1.5rem;
+    align-items: start;
   }
 
-  .intro {
+  .principal {
+    grid-area: principal;
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .lateral {
+    grid-area: lateral;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .hero p {
     max-width: 55ch;
-    margin: 0 0 1.4rem;
-    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+    margin-bottom: 1.1rem;
   }
 
   .boton {
     display: inline-block;
-    padding: 0.55rem 1.3rem;
+    padding: 0.5rem 1.2rem;
     border-radius: 999px;
     background: var(--color-acento);
     color: #fff;
-    font-weight: 700;
     font-size: 0.85rem;
+    font-weight: 700;
     text-decoration: none;
   }
 
@@ -58,15 +105,24 @@ import Beneficio from "../components/Beneficio.astro";
     background: var(--color-acento-oscuro);
   }
 
-  .beneficios {
+  .trio {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.9rem;
   }
 
-  @media (max-width: 760px) {
-    .beneficios {
-      grid-template-columns: 1fr;
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem;
+  }
+
+  @media (max-width: 820px) {
+    .pagina {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "principal"
+        "lateral";
     }
   }
 </style>

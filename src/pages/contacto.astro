@@ -1,0 +1,277 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const preguntas = [
+  {
+    pregunta: "¿Hacen envíos fuera de Cuenca?",
+    respuesta: "Por ahora los envíos son solo dentro de Cuenca. Estamos trabajando para llegar a más ciudades.",
+  },
+  {
+    pregunta: "¿Qué formas de pago aceptan?",
+    respuesta: "Aceptamos transferencia bancaria y pago contra entrega dentro de Cuenca.",
+  },
+  {
+    pregunta: "¿Los precios incluyen IVA?",
+    respuesta: "Sí, todos los precios están en dólares e incluyen el IVA del 15 %.",
+  },
+  {
+    pregunta: "¿Puedo cambiar un producto?",
+    respuesta: "Sí, dentro de los 7 días posteriores a la entrega, si está sin uso y en su empaque original.",
+  },
+];
+---
+
+<Layout
+  titulo="Contacto | Tienda Austro"
+  descripcion="Escríbenos, consulta las preguntas frecuentes y conoce el horario y la ubicación de Tienda Austro."
+>
+  <div class="contenedor">
+    <div class="pagina">
+      <header class="intro">
+        <h1>Contacto</h1>
+        <p class="intro__texto">¿Tienes una duda sobre un pedido o un producto? Escríbenos.</p>
+      </header>
+
+      <main class="principal">
+        <section class="panel" aria-labelledby="titulo-escribenos">
+          <h2 id="titulo-escribenos">Escríbenos</h2>
+          <form id="form-contacto" class="formulario">
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+            </div>
+            <div class="campo">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" autocomplete="email" required />
+            </div>
+            <div class="campo">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="boton">Enviar</button>
+            <p id="form-estado" class="estado" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-faq">
+          <h2 id="titulo-faq">Preguntas frecuentes</h2>
+          {
+            preguntas.map((item) => (
+              <details class="faq">
+                <summary>{item.pregunta}</summary>
+                <p>{item.respuesta}</p>
+              </details>
+            ))
+          }
+        </section>
+      </main>
+
+      <aside class="lateral" aria-label="Horario, ubicación y redes">
+        <section class="panel">
+          <h2>Horario</h2>
+          <dl class="horario">
+            <div><dt>Lunes a viernes</dt><dd>9:00 – 18:00</dd></div>
+            <div><dt>Sábado</dt><dd>9:00 – 13:00</dd></div>
+            <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+          </dl>
+        </section>
+        <section class="panel">
+          <h2>Ubicación</h2>
+          <p>Calle Larga y Benigno Malo, Centro Histórico, Cuenca, Ecuador.</p>
+          <p class="nota">Dirección referencial.</p>
+        </section>
+        <section class="panel">
+          <h2>Redes</h2>
+          <ul class="redes">
+            <li>Instagram · @tiendaaustro</li>
+            <li>Facebook · Tienda Austro</li>
+            <li>WhatsApp · +593 99 999 9999</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // Demostración: el formulario aún no se conecta a ningún servidor.
+  const form = document.querySelector<HTMLFormElement>("#form-contacto");
+  const estado = document.querySelector<HTMLElement>("#form-estado");
+
+  form?.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    if (estado) {
+      estado.textContent =
+        "¡Gracias por escribirnos! (Demostración: el formulario aún no envía datos.)";
+    }
+    form.reset();
+  });
+</script>
+
+<style>
+  /* Áreas de la cuadrícula: encabezado arriba, main + aside debajo */
+  .pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas:
+      "intro intro"
+      "principal lateral";
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .intro {
+    grid-area: intro;
+  }
+
+  .intro__texto {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-texto-suave);
+  }
+
+  .principal {
+    grid-area: principal;
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .lateral {
+    grid-area: lateral;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  /* Celular: una sola columna, el aside baja debajo del main */
+  @media (max-width: 820px) {
+    .pagina {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "intro"
+        "principal"
+        "lateral";
+    }
+  }
+
+  /* Formulario */
+  .formulario {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .campo {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .campo label {
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .campo input,
+  .campo textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #dccfbd;
+    border-radius: 0.5rem;
+    background: #fffdf9;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--color-texto);
+  }
+
+  .campo textarea {
+    resize: vertical;
+  }
+
+  .campo input:focus-visible,
+  .campo textarea:focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 1px;
+  }
+
+  .boton {
+    justify-self: start;
+    padding: 0.55rem 1.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-acento);
+    color: #fff;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .boton:hover {
+    background: var(--color-acento-oscuro);
+  }
+
+  .panel .estado {
+    margin: 0;
+    min-height: 1.2em;
+    color: #2f6b3a;
+    font-weight: 600;
+  }
+
+  /* Preguntas frecuentes */
+  .faq {
+    border-bottom: 1px solid #f0e7da;
+    padding: 0.7rem 0;
+  }
+
+  .faq:last-child {
+    border-bottom: 0;
+  }
+
+  .faq summary {
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .panel .faq p {
+    margin: 0.5rem 0 0;
+  }
+
+  /* Aside */
+  .horario {
+    margin: 0;
+  }
+
+  .horario div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+    font-size: 0.85rem;
+  }
+
+  .horario dt {
+    font-weight: 700;
+  }
+
+  .horario dd {
+    margin: 0;
+    color: var(--color-texto-suave);
+  }
+
+  .panel .nota {
+    margin: 0;
+    font-size: 0.72rem;
+    font-style: italic;
+  }
+
+  .redes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+</style>

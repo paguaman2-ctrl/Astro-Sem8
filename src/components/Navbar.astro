@@ -6,6 +6,7 @@ const enlaces = [
   { texto: "Inicio", href: "/" },
   { texto: "Productos", href: "/productos" },
   { texto: "Nosotros", href: "/nosotros" },
+  { texto: "Contacto", href: "/contacto" },
 ];
 
 const esActivo = (href: string) =>
@@ -121,9 +122,21 @@ const esActivo = (href: string) =>
     outline-offset: 2px;
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     .navbar__contenido {
+      flex-wrap: wrap;
+      justify-content: center;
       padding-inline: 1rem;
+      row-gap: 0.4rem;
+    }
+
+    .navbar__lista {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .navbar__enlace {
+      padding: 0.35rem 0.7rem;
     }
   }
 </style>
